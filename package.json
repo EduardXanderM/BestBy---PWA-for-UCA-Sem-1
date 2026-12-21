@@ -1,0 +1,23 @@
+{
+  "name": "bestby---pwa-for-uca-sem-1",
+  "version": "1.0.0",
+  "description": "A PWA created for sem 1 at UCA.",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EduardXanderM/BestBy---PWA-for-UCA-Sem-1.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/EduardXanderM/BestBy---PWA-for-UCA-Sem-1/issues"
+  },
+  "homepage": "https://github.com/EduardXanderM/BestBy---PWA-for-UCA-Sem-1#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
