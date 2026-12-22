@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 const foodSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   barcode: { type: String, trim: true },
   quantity: { type: Number, default: 1, min: 1 },
   category: { type: String, default: 'Other' },

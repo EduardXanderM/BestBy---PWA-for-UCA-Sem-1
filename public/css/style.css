@@ -1,0 +1,129 @@
+/* ===== THEME VARIABLES: change your colours/fonts/spacing here ===== */
+:root {
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 12px;
+  --space: 1rem;
+
+  --bg: #f5f7f4;
+  --surface: #ffffff;
+  --text: #1c2420;
+  --text-muted: #5d6b63;
+  --border: #dde4df;
+  --primary: #2f7d4f;
+  --primary-text: #ffffff;
+  --danger: #c0392b;
+
+  /* Expiry status colours */
+  --fresh: #2f7d4f;
+  --soon: #c77d0a;
+  --expired: #c0392b;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121815;
+  --surface: #1b231e;
+  --text: #e8efe9;
+  --text-muted: #9aa99f;
+  --border: #2c3830;
+  --primary: #4fb37a;
+  --primary-text: #08140d;
+  --danger: #e5675a;
+
+  --fresh: #4fb37a;
+  --soon: #e8a53a;
+  --expired: #e5675a;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { margin: 0 0 .5rem; }
+.container { max-width: 640px; margin: 0 auto; padding: var(--space); display: grid; gap: var(--space); }
+
+/* ===== HEADER ===== */
+.app-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .75rem var(--space);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.logo { color: var(--primary); font-size: 1.4rem; margin: 0; }
+.icon-btn { background: none; border: 0; font-size: 1.4rem; cursor: pointer; }
+
+/* ===== CARD ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+/* ===== FORM ===== */
+label { display: block; font-size: .85rem; color: var(--text-muted); margin: .75rem 0 .25rem; }
+input, select, textarea {
+  width: 100%; padding: .6rem .7rem;
+  font: inherit; color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.row { display: flex; gap: var(--space); }
+.field { flex: 1; }
+.form-actions { display: flex; gap: .5rem; margin-top: var(--space); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: .6rem 1rem; font: inherit; font-weight: 600;
+  border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: var(--primary-text); }
+.btn-ghost { background: none; color: var(--text); border-color: var(--border); }
+.btn-danger { background: none; color: var(--danger); border-color: var(--danger); }
+
+/* ===== FOOD LIST ===== */
+.food-list { display: grid; gap: .75rem; }
+.food-card { display: flex; justify-content: space-between; align-items: center; gap: var(--space); }
+.food-name { font-size: 1.05rem; margin: 0; }
+.food-meta { margin: .1rem 0 .4rem; color: var(--text-muted); font-size: .9rem; }
+.food-actions { display: flex; gap: .5rem; }
+.empty-state { text-align: center; color: var(--text-muted); }
+
+/* Expiry badge: JS adds .fresh, .soon or .expired */
+.badge { font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; border: 1px solid currentColor; }
+.badge.fresh { color: var(--fresh); }
+.badge.soon { color: var(--soon); }
+.badge.expired { color: var(--expired); }
+
+@media (max-width: 480px) {
+  .food-card { flex-direction: column; align-items: flex-start; }
+}
+
+/* ===== HEADER ACTIONS ===== */
+.header-actions { display: flex; align-items: center; gap: .5rem; }
+
+/* ===== AUTH PAGE ===== */
+.auth-page { max-width: 420px; margin: 0 auto; padding: var(--space); }
+.auth-card { margin-top: 2rem; }
+.auth-sub { color: var(--text-muted); margin: 0 0 .5rem; }
+.full { width: 100%; margin-top: var(--space); }
+.error-msg {
+  margin: .75rem 0 0; padding: .5rem .75rem;
+  color: var(--danger); border: 1px solid var(--danger); border-radius: 8px;
+  font-size: .9rem;
+}
+.auth-switch { text-align: center; color: var(--text-muted); margin: var(--space) 0 0; }
+.link-btn {
+  background: none; border: 0; padding: 0; font: inherit;
+  color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: underline;
+}

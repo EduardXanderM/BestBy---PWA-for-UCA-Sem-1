@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BestBy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
+    <script src="js/guard.js"></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <h1 class="logo">BestBy</h1>
+        <div class="header-actions">
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+            <button id="logout-btn" class="btn btn-ghost">Log out</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+    <section class="add-section card">
+        <h2 id="form-title">Add food</h2>
+        <form id="food-form">
+            <input type="hidden" id="food-id">
+
+            <label for="name">Name</label>
+            <input type="text" id="name" required>
+
+            <div class="row">
+                <div class="field">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" min="1" value="1">
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option>Dairy</option>
+                        <option>Meat</option>
+                        <option>Produce</option>
+                        <option>Pantry</option>
+                        <option>Frozen</option>
+                        <option selected>Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="expiryDate">Expiry date</label>
+            <input type="date" id="expiryDate" required>
+
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="2"></textarea>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submit-btn">Save</button>
+                <button type="button" class="btn btn-ghost" id="cancel-btn" hidden>Cancel</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="list-section">
+        <h2>My food</h2>
+        <div id="food-list" class="food-list"></div>
+        <p id="empty-state" class="empty-state" hidden>Nothing here yet. Add your first item!</p>
+    </section>
+
+    </main>
+
+    <template id="food-card-template">
+        <article class="food-card card">
+        <div class="food-info">
+            <h3 class="food-name"></h3>
+            <p class="food-meta"></p>
+            <span class="badge"></span>
+        </div>
+        <div class="food-actions">
+            <button class="btn btn-ghost edit-btn">Edit</button>
+            <button class="btn btn-danger delete-btn">Delete</button>
+        </div>
+        </article>
+    </template>
+
+</body>
+</html>

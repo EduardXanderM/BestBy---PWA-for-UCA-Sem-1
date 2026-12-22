@@ -8,6 +8,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/api/auth', require('./routes/auth'));
 app.use('/api/foods', require('./routes/foods'));
 
 app.get('/api/health', (req, res) => {

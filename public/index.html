@@ -1,12 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BestBy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BestBy | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
-  <h1>BestBy</h1>
-  <p>Know what's in your fridge before it goes off.</p>
+
+    <header class="app-header">
+        <h1 class="logo">BestBy</h1>
+        <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <section class="card auth-card">
+        <h2 id="auth-title">Log in</h2>
+        <p class="auth-sub">Know what's in your fridge before it goes off.</p>
+
+        <form id="auth-form" novalidate>
+            <div id="name-field" hidden>
+                <label for="name">Name</label>
+                <input type="text" id="name" autocomplete="name">
+            </div>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="current-password" required>
+
+            <p id="auth-error" class="error-msg" role="alert" hidden></p>
+
+            <button type="submit" id="auth-submit" class="btn btn-primary full">Log in</button>
+        </form>
+
+        <p class="auth-switch">
+            <span id="switch-text">No account yet?</span>
+            <button type="button" id="switch-btn" class="link-btn">Register</button>
+        </p>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
 </body>
 </html>
