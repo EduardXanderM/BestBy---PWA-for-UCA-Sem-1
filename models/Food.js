@@ -7,7 +7,8 @@ const foodSchema = new mongoose.Schema({
   quantity: { type: Number, default: 1, min: 1 },
   category: { type: String, default: 'Other' },
   expiryDate: { type: Date, required: true },
-  notes: { type: String, trim: true }
+  notes: { type: String, trim: true },
+  image: { type: String },
 }, { timestamps: true });
 
 module.exports = mongoose.model('Food', foodSchema);

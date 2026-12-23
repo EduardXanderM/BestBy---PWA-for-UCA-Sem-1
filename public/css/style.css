@@ -127,3 +127,8 @@ input:focus, select:focus, textarea:focus, button:focus-visible {
   background: none; border: 0; padding: 0; font: inherit;
   color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: underline;
 }
+
+/* ===== TOOLBAR ===== */
+.toolbar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: var(--space); }
+.toolbar input { flex: 2 1 160px; }
+.toolbar select { flex: 1 1 120px; width: auto; }

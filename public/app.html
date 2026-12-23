@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/theme.js"></script>
     <script src="js/guard.js"></script>
+    <script src="js/app.js" defer></script>
 </head>
 <body>
 
@@ -61,8 +62,26 @@
 
     <section class="list-section">
         <h2>My food</h2>
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="Search foods...">
+            <select id="filter-category" aria-label="Filter by category">
+                <option value="">All categories</option>
+                <option>Dairy</option>
+                <option>Meat</option>
+                <option>Produce</option>
+                <option>Pantry</option>
+                <option>Frozen</option>
+                <option>Other</option>
+            </select>
+            <select id="sort" aria-label="Sort by">
+                <option value="expiry">Soonest expiry</option>
+                <option value="name">Name A-Z</option>
+                <option value="newest">Recently added</option>
+            </select>
+        </div>
         <div id="food-list" class="food-list"></div>
-        <p id="empty-state" class="empty-state" hidden>Nothing here yet. Add your first item!</p>
+            <p id="empty-state" class="empty-state" hidden>Nothing here yet. Add your first item!</p>
+        </div>
     </section>
 
     </main>
